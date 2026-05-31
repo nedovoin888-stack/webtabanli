@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+
+    body {
+
+        background: linear-gradient(to right, #ffc0cb, #ff9eb5);
+
+        text-align: center;
+
+        font-family: Arial;
+
+    }
+
+    h1 {
+
+        color: white;
+
+    }
+
+    #oyunAlani {
+
+        width: 400px;
+
+        height: 400px;
+
+        margin: auto;
+
+        background: #ffe4ec;
+
+        position: relative;
+
+        border-radius: 15px;
+
+    }
+
+    #kare {
+
+        width: 40px;
+
+        height: 40px;
+
+        background: hotpink;
+
+        position: absolute;
+
+        top: 0;
+
+        left: 0;
+
+        border-radius: 8px;
+
+    }
+
+    #hedef {
+
+        width: 40px;
+
+        height: 40px;
+
+        background: #ff69b4;
+
+        position: absolute;
+
+        bottom: 0;
+
+        right: 0;
+
+        border-radius: 50%;
+
+    }
+
+</style>
+</head>
+<body>
+    <h1>Pembe Kare Oyunu 🎀</h1>
+
+<p>Yön tuşları ile kareyi hedefe götür!</p>
+
+<div id="oyunAlani">
+
+    <div id="kare"></div>
+
+    <div id="hedef"></div>
+
+</div>
+
+<script>
+
+let kare = document.getElementById("kare");
+
+let x = 0;
+
+let y = 0;
+
+document.addEventListener("keydown", function(e) {
+
+    if (e.key === "ArrowRight") x += 10;
+
+    if (e.key === "ArrowLeft") x -= 10;
+
+    if (e.key === "ArrowDown") y += 10;
+
+    if (e.key === "ArrowUp") y -= 10;
+
+    kare.style.left = x + "px";
+
+    kare.style.top = y + "px";
+
+    // kazanma kontrolü
+
+    if (x >= 360 && y >= 360) {
+
+        alert("Kazandın! 🎉");
+
+        x = 0;
+
+        y = 0;
+
+        kare.style.left = "0px";
+
+        kare.style.top = "0px";
+
+    }
+
+});
+
+</script>
+</body>
+</html>
